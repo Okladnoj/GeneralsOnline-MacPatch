@@ -154,6 +154,16 @@ GitHub workflow (release `v1.0`):
 
 Selective: `./download_unpack.sh Patch Contra007`, `./pack_upload.sh --no-upload ContraX`.
 
+String tables are binary. Labels the macOS port adds live in `csf_labels/*.json`, one text
+per language folder, and go into every `generals.csf` of the patch with:
+
+```sh
+./csf_add_labels.py csf_labels/mac_fullscreen_hint.json GO_Mac_Patch/*/Data/*/generals.csf
+```
+
+The script adds a missing label, replaces a changed one and copies everything else byte for
+byte, so re-running it is safe.
+
 Local mod assembly from raw sources (`downloads/files`): `./assemble_mods.sh`.
 
 Requires `gh` authenticated against `Okladnoj/GeneralsOnline-MacPatch`.

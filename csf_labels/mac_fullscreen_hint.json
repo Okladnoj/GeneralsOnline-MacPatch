@@ -1,0 +1,28 @@
+{
+  "GUI:MacFullscreenHintTitle": {
+    "English": "Full Screen",
+    "Russian": "Полный экран",
+    "Ukrainian": "Повний екран",
+    "German": "Vollbild",
+    "French": "Plein écran",
+    "Spanish": "Pantalla completa",
+    "Italian": "Schermo intero",
+    "Polish": "Pełny ekran",
+    "Brazilian": "Tela cheia",
+    "Chinese": "全螢幕",
+    "Korean": "전체 화면"
+  },
+  "GUI:MacFullscreenHintBody": {
+    "English": "To return to windowed mode, press\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) does not work in full screen mode.",
+    "Russian": "Чтобы вернуться в оконный режим, нажмите\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) в полноэкранном режиме не работает.",
+    "Ukrainian": "Щоб повернутися у віконний режим, натисніть\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) у повноекранному режимі не працює.",
+    "German": "Um zum Fenstermodus zurückzukehren, drücken Sie\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) funktioniert im Vollbildmodus nicht.",
+    "French": "Pour revenir en mode fenêtré, appuyez sur\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) ne fonctionne pas en mode plein écran.",
+    "Spanish": "Para volver al modo ventana, pulse\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) no funciona en pantalla completa.",
+    "Italian": "Per tornare alla modalità finestra, premere\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) non funziona in modalità schermo intero.",
+    "Polish": "Aby wrócić do trybu okienkowego, naciśnij\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) nie działa w trybie pełnoekranowym.",
+    "Brazilian": "Para voltar ao modo janela, pressione\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n**Command + Tab** (⌘⇥) não funciona no modo tela cheia.",
+    "Chinese": "若要返回視窗模式，請按\n{gold}**Control + Command + F**{/} (⌃⌘F)\n\n全螢幕模式下 **Command + Tab** (⌘⇥) 無法使用。",
+    "Korean": "창 모드로 돌아가려면\n{gold}**Control + Command + F**{/} (⌃⌘F) 키를 누르세요.\n\n전체 화면 모드에서는 **Command + Tab** (⌘⇥)이 작동하지 않습니다."
+  }
+}
