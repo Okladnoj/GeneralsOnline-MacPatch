@@ -30,6 +30,13 @@ shadows that game's own data and breaks INI parsing on enums its executable does
 `fullviewport.dat` must contain the single byte `1`. The engine reads one byte and treats
 anything other than `0` as enabled; an empty file silently disables full viewport.
 
+`Window/Menus/OptionsMenu.wnd` is the stock 1.08 file, byte for byte the one in the 1.08
+`Window.big`. Installs from the original 2003 CDs carry the 1.00 `Window.big`, whose options
+menu has no `CheckAlternateMouse`; `OptionsMenuInit` checks that box without a null test, so
+the OPTIONS button crashed the game. On 1.08 installs the loose copy changes nothing.
+`OptionsMenu.wnd_hideip` and `GameSpyLoginProfile.wnd_hidemail` stay as delivered: the suffix
+keeps the engine from loading them, and nothing here renames them.
+
 ## Locales
 
 Both games get the same eleven languages, four files each: `generals.csf`, `Language.ini`
