@@ -16,6 +16,7 @@ GO_Mac_Patch/
 │   ├── Data/          generals.csf for eleven languages
 │   └── Maps/          ranked community maps
 └── AssetsGenerals/    → Generals    (the folder with INI.big and no INIZH.big)
+    ├── *.big          the five stock 1.08 data archives: INI, Window, English, Maps, Patch
     ├── Art/Textures/  twelve Control Bar Pro textures
     ├── Data/INI/      ControlBarScheme.ini, MappedImages
     ├── Data/<Lang>/   generals.csf, Language.ini, HeaderTemplate.ini, CommandMap.ini
@@ -23,19 +24,31 @@ GO_Mac_Patch/
     └── GenTool/       fullviewport.dat
 ```
 
-Zero Hour receives `.big` archives; Generals receives loose files. That difference is not
-cosmetic — loose files take priority over archives, so anything landing in the wrong install
-shadows that game's own data and breaks INI parsing on enums its executable does not know.
+Zero Hour receives community `.big` archives; Generals receives community loose files and the
+stock 1.08 archives described below. That difference is not cosmetic — loose files take
+priority over archives, so anything landing in the wrong install shadows that game's own data
+and breaks INI parsing on enums its executable does not know.
+
+`INI.big`, `Window.big`, `English.big`, `Maps.big` and `Patch.big` in `AssetsGenerals/` are the
+stock 1.08 archives, byte for byte the Steam ones; the R.G. Mechanics repack carries the same
+bytes. Installs from the original 2003 CDs are 1.00, and the official 1.08 updater
+(`Generals-108-english.exe`) is an RTPatch binary-delta executable that runs only on Windows,
+so the patch ships the five data archives that updater changes. `Patch.big` is new in 1.08 and
+holds the art the 1.08 `INI.big` refers to: the toxin infantry models and the extra mapped
+images. On Steam and other 1.08 installs the copies change nothing. `English.big` carries the
+English text; installs in other languages keep their own text archive. `gensec.big` stays out:
+the engine never reads `generalsb.sec`.
+
+The 1.00 `Window.big` options menu has no `CheckAlternateMouse`; `OptionsMenuInit` checks that
+box without a null test, so the OPTIONS button crashed the game on installs from the CDs.
+Patch 6 shipped the stock 1.08 `Window/Menus/OptionsMenu.wnd` loose for that; patch 7 drops it,
+since the 1.08 `Window.big` carries the same bytes.
 
 `fullviewport.dat` must contain the single byte `1`. The engine reads one byte and treats
 anything other than `0` as enabled; an empty file silently disables full viewport.
 
-`Window/Menus/OptionsMenu.wnd` is the stock 1.08 file, byte for byte the one in the 1.08
-`Window.big`. Installs from the original 2003 CDs carry the 1.00 `Window.big`, whose options
-menu has no `CheckAlternateMouse`; `OptionsMenuInit` checks that box without a null test, so
-the OPTIONS button crashed the game. On 1.08 installs the loose copy changes nothing.
-`OptionsMenu.wnd_hideip` and `GameSpyLoginProfile.wnd_hidemail` stay as delivered: the suffix
-keeps the engine from loading them, and nothing here renames them.
+`OptionsMenu.wnd_hideip` and `GameSpyLoginProfile.wnd_hidemail` in `Window/Menus/` stay as
+delivered: the suffix keeps the engine from loading them, and nothing here renames them.
 
 ## Locales
 
