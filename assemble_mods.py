@@ -1400,6 +1400,7 @@ MODS = [
             ("ZHE_BIG100a/Install_Final.bmp", "Install_Final.bmp"),
             ("ZHE_BIG100a/Karisma.ttf", "Karisma.ttf"),
             ("ZHE_BIG100a/Data/Movies/Intro.bik", "Data/Movies/Intro.bik"),
+            ("ZHE/BurstBulletTracerHeroic.ini", "Data/INI/Object/0Generic/BurstBulletTracerHeroic.ini"),
         ] + loose_files("ZHE_BIG100a/Data/Scripts", "Data/Scripts"),
         "overrides": [],
         "parts": [
@@ -1421,7 +1422,7 @@ MODS = [
             "id": "zhe",
             "displayName": "Zero Hour Enhanced",
             "version": "1.0.0a-2024.03.28",
-            "packageVersion": 1,
+            "packageVersion": 2,
             "baseGame": "zh",
             "online": True,
             "maskBaseScripts": True,
