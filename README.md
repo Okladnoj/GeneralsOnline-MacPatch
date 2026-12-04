@@ -13,11 +13,12 @@ directories and must never be mixed.
 GO_Mac_Patch/
 ├── Assets/            → Zero Hour   (the folder containing INIZH.big)
 │   ├── *.big          eight archives: Control Bar Pro, HD control bar, decals, LAN lobby
-│   ├── Data/          generals.csf for eleven languages
+│   ├── Data/          generals.csf for eleven languages, genonline_zerohour.gpk
 │   └── Maps/          ranked community maps
 └── AssetsGenerals/    → Generals    (the folder with INI.big and no INIZH.big)
     ├── *.big          the five stock 1.08 data archives: INI, Window, English, Maps, Patch
     ├── Art/Textures/  twelve Control Bar Pro textures
+    ├── Data/          genonline_generals.gpk
     ├── Data/INI/      ControlBarScheme.ini, MappedImages
     ├── Data/<Lang>/   generals.csf, Language.ini, HeaderTemplate.ini, CommandMap.ini
     ├── Window/        nine .wnd layouts
@@ -168,11 +169,18 @@ GitHub workflow (release `v1.0`):
 
 ```sh
 ./download_unpack.sh          # download + unpack (Patch and/or mods)
+./pack_genonline_data.sh      # Generals Online data packs from the GameClient checkout
 # …edit GO_Mac_Patch / GO_Mac_Mod_* …
 ./pack_upload.sh              # pack + upload
 ```
 
 Selective: `./download_unpack.sh Patch Contra007`, `./pack_upload.sh --no-upload ContraX`.
+
+`pack_genonline_data.sh` builds `genonline_zerohour.gpk` and `genonline_generals.gpk` from
+`GenOnline/data` of the GameClient checkout this repository lives in (`GAMECLIENT_DIR` points to
+another one). The Mac client looks for these names without a build version, so a changed pack
+needs a new `PatchVersions.current` in the launcher. `assemble_distribution.sh` of the launcher
+runs it, so the packs come from the same commit as the client.
 
 String tables are binary. Labels the macOS port adds live in `csf_labels/*.json`, one text
 per language folder, and go into every `generals.csf` of the patch with:
