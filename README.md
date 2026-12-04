@@ -13,7 +13,7 @@ directories and must never be mixed.
 GO_Mac_Patch/
 ├── Assets/            → Zero Hour   (the folder containing INIZH.big)
 │   ├── *.big          eight archives: Control Bar Pro, HD control bar, decals, LAN lobby
-│   ├── Data/          generals.csf for eleven languages, genonline_zerohour.gpk
+│   ├── Data/          generals.csf for eleven languages, genonline_zerohour.gpk, community_patch.gpk
 │   └── Maps/          ranked community maps
 └── AssetsGenerals/    → Generals    (the folder with INI.big and no INIZH.big)
     ├── *.big          the five stock 1.08 data archives: INI, Window, English, Maps, Patch
@@ -179,8 +179,13 @@ Selective: `./download_unpack.sh Patch Contra007`, `./pack_upload.sh --no-upload
 `pack_genonline_data.sh` builds `genonline_zerohour.gpk` and `genonline_generals.gpk` from
 `GenOnline/data` of the GameClient checkout this repository lives in (`GAMECLIENT_DIR` points to
 another one). The Mac client looks for these names without a build version, so a changed pack
-needs a new `PatchVersions.current` in the launcher. `assemble_distribution.sh` of the launcher
-runs it, so the packs come from the same commit as the client.
+needs a new `PatchVersions.current` in the launcher. Run it on the GameClient commit of the client
+release, so the packs match that client.
+
+`community_patch.gpk` is the community patch of Generals Online, copied as it is from the
+Generals Online launcher of the same Windows release. Players in one match need the same patch,
+so a new version of it needs a new `PatchVersions.current` too. The Mac launcher mounts it for
+Zero Hour alone, never for mods, and players can turn it off.
 
 String tables are binary. Labels the macOS port adds live in `csf_labels/*.json`, one text
 per language folder, and go into every `generals.csf` of the patch with:
